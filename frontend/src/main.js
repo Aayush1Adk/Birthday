@@ -128,8 +128,8 @@ function startNightTransition() {
   stars.start();
   birthdayMessage.classList.remove('hidden');
   setTimeout(() => {
-    birthdayMessage.classList.add('top');
-  }, 3500);
+    birthdayMessage.classList.add('at-top');
+  }, 4000);
 
   document.getElementById('remove-hat-btn')?.classList.remove('hidden');
   document.getElementById('side-photos-left').classList.remove('hidden');
