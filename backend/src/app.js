@@ -25,7 +25,7 @@ app.use(
       'http://localhost:5173',
       'https://localhost:5174',
       'http://localhost:5174',
-      "https://birthday-psi-seven-36.vercel.app/"
+      "https://birthday-psi-seven-36.vercel.app"
     ],
     credentials: true,
   })
