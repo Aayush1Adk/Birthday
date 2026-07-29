@@ -1,0 +1,325 @@
+:root {
+    --bg-day: linear-gradient(145deg, #fdd1e0 0%, #fde4b3 40%, #c6e2ff 100%);
+  --bg-night: #0b0c10;
+  --text-color: #1a1a2e;
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.35);
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+    font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-color);
+  background: var(--bg-day);
+  transition: background 2.5s ease-in-out, color 2.5s ease-in-out;
+}
+
+body.dark-theme {
+  background: var(--bg-night);
+  color: #f5f5f5;
+}
+
+#experience-shell {
+  position: relative;           /* was: fixed, now just a normal flex child */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  /* no z-index needed */
+}
+#camera-frame {
+  position: relative;
+  width: min(92vw, 520px);
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  overflow: hidden;
+    border: 6px solid rgba(255,255,255,0.7);
+box-shadow: 0 25px 55px rgba(255,105,180,0.35), 0 0 0 1px rgba(255,255,255,0.4);
+  background: #fff;
+  transition:
+    border-color 2.5s ease,
+    box-shadow 2.5s ease,
+    background 2.5s ease;
+}
+
+#camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+object-fit: contain; 
+  transform: scaleX(-1);
+}
+
+#star-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#star-canvas {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
+}
+
+body.dark-theme #star-canvas {
+  opacity: 1;
+}
+
+.glass-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  text-align: center;
+   backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.5);
+
+}
+
+.glass-panel form {
+  display: grid;
+  gap: 0.75rem;
+  width: min(320px, 90vw);
+  margin: 0 auto;
+  
+}
+
+.glass-panel input,
+.glass-panel button {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  transition: transform 0.2s;
+}
+
+.glass-panel button {
+  cursor: pointer;
+  background: #ff6b9d;
+  color: white;
+  border: none;
+    transform: scale(1.03);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.error {
+  color: #c0392b;
+}
+
+#remove-hat-btn {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 0.7rem 2rem;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c2c54;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+}
+#remove-hat-btn:hover {
+  background: white;
+}
+
+/* Main layout and polaroid-style photo frames */
+#main-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  padding: 1rem;
+}
+
+.side-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.side-photos:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-frame {
+  width: 100px;
+  height: 130px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: transform 0.3s;
+}
+.photo-frame:hover {
+  transform: scale(1.05);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Responsive: smaller screens stack vertically */
+@media (max-width: 800px) {
+  #main-layout {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .side-photos {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .photo-frame {
+    width: 70px;
+    height: 90px;
+  }
+}
+
+#status-banner {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+   background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  font-weight: 500;
+  color: white;
+}
+
+#birthday-message {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+}
+
+#birthday-message.top {
+  /* override the fixed centering */
+  inset: auto;                /* removes the previous full‑screen placement */
+  top: 2rem;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  animation: moveToTop 1s ease-in-out forwards;
+}
+
+#birthday-message.top h2 {
+  /* reset the pop/glow animations – we only want the move */
+  animation: none;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hb-text {
+  display: inline-block;
+}
+
+.sparkle {
+  position: absolute;
+  animation: float 2s ease-in-out infinite;
+  opacity: 0;
+}
+.sparkle.delay { animation-delay: 0.5s; }
+.sparkle.delay2 { animation-delay: 1s; }
+
+@keyframes moveToTop {
+  0% {
+    transform: scale(1);
+    top: 50%;
+  }
+  100% {
+    transform: scale(0.5);
+    top: 2rem;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes glow {
+  from { text-shadow: 0 0 15px #ff6b9d, 0 0 30px #c44dff; }
+  to { text-shadow: 0 0 25px #ff6b9d, 0 0 50px #c44dff, 0 0 75px #ff6b9d; }
+}
+@keyframes float {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-30px) scale(1.2); opacity: 0; }
+}
+
+body.dark-theme #camera-frame {
+  border-color: rgba(120, 130, 255, 0.5);
+  background: #0b0c10;
+  box-shadow:
+    0 0 40px rgba(120, 130, 255, 0.35),
+    0 20px 60px rgba(0, 0, 0, 0.6);
+}
+#blow-hint {
+  text-align: center;
+  font-size: 1.05rem;
+    font-weight: 500;
+  color: #2c2c54;
+  margin: 0;
+  opacity: 0.85;
+}
+body.dark-theme #blow-hint {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+

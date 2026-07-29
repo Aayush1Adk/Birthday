@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# env
+.env
+.env.local
+
+# certs (local dev only, regenerate per machine)
+backend/certs/*.pem
+
+# build output
+frontend/dist/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Night Celebration Experience</title>
+    <link rel="stylesheet" href="/src/styles/theme.css" />
+  </head>
+  <body>
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+
+    <div id="main-layout">
+      <div id="side-photos-left" class="side-photos hidden">
+        <div class="photo-frame"><img src="public/assets/photo1.jpg" alt="Memory 1" /></div>
+        <div class="photo-frame"><img src="public/assets/photo2.jpg" alt="Memory 2" /></div>
+        <div class="photo-frame"><img src="public/assets/photo3.jpg" alt="Memory 3" /></div>
+      </div>
+
+      <div id="experience-shell">
+        <div id="camera-frame">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+        </div>
+        <p id="blow-hint">🎂 Make a wish… then blow the candle!</p>
+        <button id="remove-hat-btn" class="hidden">🧢 Remove Hat</button>
+      </div>
+
+      <div id="side-photos-right" class="side-photos hidden">
+        <div class="photo-frame"><img src="public/assets/photo4.jpg" alt="Memory 4" /></div>
+        <div class="photo-frame"><img src="public/assets/photo5.jpg" alt="Memory 5" /></div>
+        <div class="photo-frame"><img src="public/assets/photo6.jpg" alt="Memory 6" /></div>
+      </div>
+    </div>
+
+
+
+    <div id="auth-overlay" class="glass-panel">
+      <h1>Night Celebration</h1>
+      <p>Enter the secret to begin ✨</p>
+      <form id="auth-form">
+        <input id="username" type="text" placeholder="Username" autocomplete="username" required />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit">Enter</button>
+      </form>
+      <p id="auth-error" class="error hidden"></p>
+    </div>
+
+    <div id="status-banner" class="hidden">Initializing camera & microphone…</div>
+
+<div id="birthday-message" class="hidden">
+  <h2>
+    <span class="hb-text">Happy Birthday Nanu ❤️❤️</span>
+    <span class="sparkle">✨</span>
+    <span class="sparkle delay">✨</span>
+    <span class="sparkle delay2">✨</span>
+  </h2>
+</div>
+
+    <audio id="night-music" src="/assets/night-music.mp3" preload="auto" loop></audio>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
